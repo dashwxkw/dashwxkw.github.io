@@ -57,7 +57,7 @@
         </ul>
       </li>
       <li><a href="#projects">ПРОЕКТЫ</a></li> 
-      <li><a href="#contact-form">КОНТАКТЫ</a></li>
+      <li><a href="#contact">КОНТАКТЫ</a></li> <!-- Ссылка на секцию формы обратной связи -->
     </ul>
 
     <!-- Кнопка гамбургер-меню для мобильных устройств -->
@@ -72,8 +72,8 @@
       <ul>
         <li><a href="#support" class="active">ПОДДЕРЖКА DRUPAL</a></li> 
         <li>
-          <!-- Кнопка для раскрытия подменю в мобильной версии -->
-          <button class="dropdown-toggle">АДМИНИСТРИРОВАНИЕ ▼</button>
+          <!-- Кнопка для раскрытия подменю в мобильной версии (стрелку рисует CSS через ::after) -->
+          <button class="dropdown-toggle">АДМИНИСТРИРОВАНИЕ</button>
           <ul class="dropdown-submenu">
             <li><a href="#migration">МИГРАЦИЯ</a></li> 
             <li><a href="#backups">БЭКАПЫ</a></li> 
@@ -86,7 +86,7 @@
         <li><a href="#promotion">ПРОДВИЖЕНИЕ</a></li> 
         <li><a href="#advertising">РЕКЛАМА</a></li> 
         <li>
-          <button class="dropdown-toggle">О НАС ▼</button>
+          <button class="dropdown-toggle">О НАС</button>
           <ul class="dropdown-submenu">
             <li><a href="#history">НАША ИСТОРИЯ</a></li> 
             <li><a href="#team">КОМАНДА</a></li>
@@ -95,7 +95,7 @@
           </ul>
         </li>
         <li><a href="#projects">ПРОЕКТЫ</a></li> 
-        <li><a href="#contact-form">КОНТАКТЫ</a></li> 
+        <li><a href="#contact">КОНТАКТЫ</a></li> 
       </ul>
     </nav>
   </div>
@@ -156,7 +156,7 @@
 
   <!-- Секция "Услуги" (якорь #support) -->
   <section class="services-section" id="support"> 
-    <h2>13 лет совершенствуем компетенции в Друпал поддержке!</h2>
+    <h2>13 лет совершенствуем компетенции в Drupal поддержке!</h2>
     <p>Разрабатываем и оптимизируем модули, расширяем функциональность сайтов, обновляем дизайн</p>
 
     <!-- Сетка услуг (8 элементов) -->
@@ -172,7 +172,7 @@
         <div class="service-title">Разработка и оптимизация модулей сайта</div>
       </div>
 
-      <div class="service-item">
+      <div class="service-item" id="promotion">
         <img src="media/competency-3.svg" alt="Интеграция CRM" class="service-icon">
         <div class="service-title">Интеграция с CRM, 1С, платежными системами, любыми веб-сервисами</div>
       </div>
@@ -182,17 +182,17 @@
         <div class="service-title">Любые доработки функционала и дизайна</div>
       </div>
 
-      <div class="service-item">
+      <div class="service-item" id="security">
         <img src="media/competency-5.svg" alt="Аудит безопасности" class="service-icon">
         <div class="service-title">Аудит и мониторинг безопасности Drupal сайтов</div>
       </div>
 
-      <div class="service-item">
+      <div class="service-item" id="migration">
         <img src="media/competency-6.svg" alt="Миграция" class="service-icon">
         <div class="service-title">Миграция, импорт контента и апгрейд Drupal</div>
       </div>
 
-      <div class="service-item">
+      <div class="service-item" id="optimization">
         <img src="media/competency-7.svg" alt="Оптимизация" class="service-icon">
         <div class="service-title">Оптимизация и ускорение Drupal-сайтов</div>
       </div>
@@ -218,7 +218,7 @@
       </div>
 
       <!-- Аналогичные карточки 02-04 -->
-      <div class="support-card">
+      <div class="support-card" id="backups">
         <div class="card-number">02.</div>
         <div class="card-title">Система Helpdesk – отчетность, прозрачность</div>
         <div class="card-desc">Возможность посмотреть все заявки в работе...</div>
@@ -247,7 +247,7 @@
         <img src="media/support5.svg" alt="Деньги" class="card-icon">
       </div>
 
-      <div class="support-card bottom-card">
+      <div class="support-card bottom-card" id="https">
         <div class="card-number">06.</div>
         <div class="card-title">Работаем с SLA и NDA</div>
         <div class="card-desc">Работа в рамках соглашений о конфиденциальности...</div>
@@ -270,9 +270,9 @@
     </section>
   </section>
 
-  <!-- Секция "Экспертиза" (якорь #about) -->
+  <!-- Секция "Экспертиза" (якорь #about и #history) -->
   <section class="expertise-section" id="about"> 
-    <div class="expertise-content">
+    <div class="expertise-content" id="history">
       <!-- Изображение ноутбука -->
       <div class="expertise-image">
         <img src="media/laptop.png" alt="Дашборд Drupal">
@@ -310,52 +310,74 @@
         <!-- Карточка тарифа "Стартовый" -->
         <div class="pricing-card">
           <h3 class="pricing-card-title">Стартовый</h3>
+          <div class="pricing-price-block">
+            <div class="pricing-price-row">
+              <span class="pricing-price">1800</span> <!-- Цена в час -->
+              <span class="pricing-currency">₽</span> <!-- Знак рубля -->
+            </div>
+            <div class="pricing-period">в час</div> <!-- Период оплаты -->
+          </div>
           <ul class="pricing-features">
+            <li>Предоплата от 2 часов</li>
             <li>Консультации и работы по SEO</li>
             <li>Услуги дизайнера</li>
+            <li>Стандартное время реакции</li>
             <li>Неиспользованные оплаченные часы переносятся на следующий месяц</li>
-            <li>Предоплата от 6 000 рублей в месяц</li>
           </ul>
-          <a href="#contact-form" class="pricing-btn">СВЯЖИТЕСЬ С НАМИ!</a> <!-- Кнопка-ссылка -->
+          <a href="#contact" class="pricing-btn">ОСТАВИТЬ ЗАЯВКУ!</a> <!-- Кнопка-ссылка -->
         </div>
 
-        <!-- Выделенный тариф "Бизнес" (имеет дополнительный класс) -->
+        <!-- Выделенный тариф "Бизнес" (кнопка без постоянной заливки) -->
         <div class="pricing-card pricing-card-highlight">
           <h3 class="pricing-card-title">Бизнес</h3>
+          <div class="pricing-price-block">
+            <div class="pricing-price-row">
+              <span class="pricing-price">2000</span> <!-- Цена в час -->
+              <span class="pricing-currency">₽</span> <!-- Знак рубля -->
+            </div>
+            <div class="pricing-period">в час</div> <!-- Период оплаты -->
+          </div>
           <ul class="pricing-features">
+            <li>Предоплата от 10 часов</li>
             <li>Консультации и работы по SEO</li>
             <li>Услуги дизайнера</li>
             <li>Высокое время реакции — до 2 рабочих дней</li>
-            <li>Неиспользованные оплаченные часы не переносятся</li>
-            <li>Предоплата от 30 000 рублей в месяц</li>
+            <li>Неиспользованные часы не переносятся</li>
           </ul>
-          <a href="#contact-form" class="pricing-btn pricing-btn-highlight">СВЯЖИТЕСЬ С НАМИ!</a> 
+          <a href="#contact" class="pricing-btn">ОСТАВИТЬ ЗАЯВКУ!</a> 
         </div>
 
         <!-- Карточка тарифа "VIP" -->
         <div class="pricing-card">
           <h3 class="pricing-card-title">VIP</h3>
+          <div class="pricing-price-block">
+            <div class="pricing-price-row">
+              <span class="pricing-price">2800</span> <!-- Цена в час -->
+              <span class="pricing-currency">₽</span> <!-- Знак рубля -->
+            </div>
+            <div class="pricing-period">в час</div> <!-- Период оплаты -->
+          </div>
           <ul class="pricing-features">
+            <li>Предоплата от 100 часов</li>
             <li>Консультации и работы по SEO</li>
             <li>Услуги дизайнера</li>
             <li>Максимальное время реакции — в день обращения</li>
-            <li>Неиспользованные оплаченные часы не переносятся</li>
-            <li>Предоплата от 270 000 рублей в месяц</li>
+            <li>Неиспользованные часы не переносятся</li>
           </ul>
-          <a href="#contact-form" class="pricing-btn">СВЯЖИТЕСЬ С НАМИ!</a> 
+          <a href="#contact" class="pricing-btn">ОСТАВИТЬ ЗАЯВКУ!</a> 
         </div>
       </div>
 
       <!-- Футер секции тарифов -->
       <div class="pricing-footer">
         <p>Вам не подходят наши тарифы? Оставьте заявку и мы предложим вам индивидуальные условия!</p>
-        <a href="#contact-form" class="pricing-footer-link">ПОЛУЧИТЬ ИНДИВИДУАЛЬНЫЙ ТАРИФ</a> 
+        <a href="#contact" class="pricing-footer-link">ПОЛУЧИТЬ ИНДИВИДУАЛЬНЫЙ ТАРИФ</a> 
       </div>
     </div>
   </section>
 
-  <!-- Секция "Разработчики" -->
-  <section class="developers-section">
+  <!-- Секция "Разработчики" (якорь #advertising) -->
+  <section class="developers-section" id="advertising">
     <div class="developers-content">
       <h2 class="developers-title">Наши профессиональные разработчики выполняют быстро любые задачи</h2>
       <div class="developers-cards">
@@ -448,7 +470,7 @@
         </div>
 
         <div class="case-card">
-          <img src="media/conversy.jpg" alt="Повышение конверсии страницы" class="case-image">
+          <img src="media/сonversy.jpg" alt="Повышение конверсии страницы" class="case-image">
           <div class="case-text">
             <div class="case-date">24.09.2020</div>
             <div class="case-title">Повышение конверсии страницы с формой заявки...</div>
@@ -498,13 +520,13 @@
         <!-- Неактивные отзывы (скрыты) -->
         <div class="review-item">
           <div class="review-logo">
-            <img src="media/logo_1.png" alt="Логотип компании" class="review-logo-img">
+            <img src="media/magnit_logo.jpg" alt="Логотип компании" class="review-logo-img">
           </div>
           <div class="review-text">
-            Это второй отзыв, который вы можете заполнить по аналогии с первым.
+            Обращались в команду по задачам сопровождения и оптимизации отдельных разделов веб-ресурсов. Специалисты оперативно берут задачи в работу, аккуратно тестируют изменения и соблюдают сроки даже при высоких нагрузках.
           </div>
           <div class="review-author">
-            Имя автора, должность <a href="#" target="_blank">ссылка на сайт</a>
+            С уважением, команда «Магнит» <a href="#" target="_blank"> https://www.magnit.com/</a>
           </div>
         </div>
 
@@ -514,10 +536,10 @@
             <img src="media/logo_2.png" alt="Логотип компании" class="review-logo-img">
           </div>
           <div class="review-text">
-            Третий отзыв — заполните по аналогии.
+            Отличная техническая поддержка и понятная коммуникация. Помогли доработать функционал каталога, навести порядок в модулях и ускорить загрузку страниц без сбоев в работе сайта.
           </div>
           <div class="review-author">
-            Имя автора, должность <a href="#" target="_blank">ссылка на сайт</a>
+            С уважением, команда «Серебро АГ» <a href="#" target="_blank">https://serebro-ag.ru/</a>
           </div>
         </div>
 
@@ -527,10 +549,10 @@
             <img src="media/cableman_ru.png" alt="Логотип компании" class="review-logo-img">
           </div>
           <div class="review-text">
-            Четвертый отзыв — заполните по аналогии.
+            Давно работаем с ребятами по поддержке отраслевого портала. Регулярные обновления, помощь с интеграциями и быстрая реакция на нестандартные задачи позволяют редакции спокойно заниматься контентом.
           </div>
           <div class="review-author">
-            Имя автора, должность <a href="#" target="_blank">ссылка на сайт</a>
+            С уважением, редакция «Кабельщик» <a href="#" target="_blank">https://www.cableman.ru/</a>
           </div>
         </div>
 
@@ -539,10 +561,10 @@
             <img src="media/nashagazeta_ch.png" alt="Логотип компании" class="review-logo-img">
           </div>
           <div class="review-text">
-            Пятый отзыв — заполните по аналогии.
+            Надёжная команда, которая хорошо понимает специфику новостных и редакционных проектов. Задачи по стабильности работы сайта, верстке и техническим доработкам решаются чётко и без лишней волокиты.
           </div>
           <div class="review-author">
-            Имя автора, должность <a href="#" target="_blank">ссылка на сайт</a>
+            С уважением, редакция «Наша Газета» <a href="#" target="_blank">https://nashagazeta.ch/</a>
           </div>
         </div>
 
@@ -551,10 +573,10 @@
             <img src="media/lpcma_rus_v4.jpg" alt="Логотип компании" class="review-logo-img">
           </div>
           <div class="review-text">
-            Шестой отзыв — заполните по аналогии.
+            Ценим системный и внимательный подход к техническим деталям. Специалисты помогли обновить структуру разделов, наладить корректное отображение материалов и обеспечить стабильную работу сайта.
           </div>
           <div class="review-author">
-            Имя автора, должность <a href="#" target="_blank">ссылка на сайт</a>
+            С уважением, «Лаборатория физико-химических методов анализа» <a href="#" target="_blank">https://lpcma.ru/</a>
           </div>
         </div>
 
@@ -563,10 +585,10 @@
             <img src="media/farbors_ru.jpg" alt="Логотип компании" class="review-logo-img">
           </div>
           <div class="review-text">
-            Седьмой отзыв — заполните по аналогии.
+            Хорошая поддержка для розничного и каталожного направления: оперативно подключаются к доработкам, помогают улучшать пользовательские сценарии и следят за тем, чтобы сайт работал быстро и предсказуемо.
           </div>
           <div class="review-author">
-            Имя автора, должность <a href="#" target="_blank">ссылка на сайт</a>
+            С уважением, сеть строймаркетов «То что надо» <a href="#" target="_blank">https://tchn.ru/</a>
           </div>
         </div>
 
@@ -575,10 +597,10 @@
             <img src="media/logo-estee.png" alt="Логотип компании" class="review-logo-img">
           </div>
           <div class="review-text">
-            Восьмой отзыв — заполните по аналогии.
+            Команда помогла бережно обновить визуальные и функциональные элементы сайта дизайн-бюро, сохранив аккуратную подачу портфолио и проектов. Все правки вносились быстро и с вниманием к деталям.
           </div>
           <div class="review-author">
-            Имя автора, должность <a href="#" target="_blank">ссылка на сайт</a>
+            С уважением, дизайн-бюро интерьеров ESTÉE <a href="#" target="_blank">https://estee-design.ru/</a>
           </div>
         </div>
       </div>
@@ -592,43 +614,48 @@
     </div>
   </section>
 
-  <!-- Секция "Клиенты" -->
-  <section class="clients-section">
+  <!-- Секция "Клиенты" (якорь #portfolio, лента логотипов в 2 ряда) -->
+  <section class="clients-section" id="portfolio">
     <div class="clients-content">
       <h2 class="clients-title">С нами работают</h2>
-      <p class="clients-desc">Десятки компаний доверяют нам самое ценное...</p>
-      <!-- Сетка логотипов клиентов -->
-      <div class="clients-grid">
-        <div class="client-logo">
-          <img src="media/ad.png" alt="Логотип клиента 1" class="client-img">
+      <p class="clients-desc">Десятки компаний доверяют нам самое ценное, что у них есть в интернете – свои сайты. Мы делаем всё, чтобы наше сотрудничество было долгим.</p>
+
+      <!-- Два ряда карточек логотипов клиентов -->
+      <div class="clients-track-wrapper">
+        <div class="clients-row clients-row-top">
+          <div class="client-logo">
+            <img src="media/rosatom.jpg" alt="Росатом" class="client-img">
+          </div>
+          <div class="client-logo">
+            <img src="media/kubgu_logo.jpg" alt="КубГУ" class="client-img">
+          </div>
+          <div class="client-logo">
+            <img src="media/gazprombank.png" alt="Газпромбанк" class="client-img">
+          </div>
+          <div class="client-logo">
+            <img src="media/vtb_logo.jpg" alt="ВТБ" class="client-img">
+          </div>
+          <div class="client-logo">
+            <img src="media/kubgu_logo.jpg" alt="КубГУ" class="client-img">
+          </div>
         </div>
-        <!-- Остальные логотипы клиентов (2-10) -->
-        <div class="client-logo">
-          <img src="media/bp.jfif" alt="Логотип клиента 2" class="client-img">
-        </div>
-        <div class="client-logo">
-          <img src="media/ch.jfif" alt="Логотип клиента 3" class="client-img">
-        </div>
-        <div class="client-logo">
-          <img src="media/chiz.jfif" alt="Логотип клиента 4" class="client-img">
-        </div>
-        <div class="client-logo">
-          <img src="media/nvidia.png" alt="Логотип клиента 5" class="client-img">
-        </div>
-        <div class="client-logo">
-          <img src="media/pin.png" alt="Логотип клиента 6" class="client-img">
-        </div>
-        <div class="client-logo">
-          <img src="media/psm.jfif" alt="Логотип клиента 7" class="client-img">
-        </div>
-        <div class="client-logo">
-          <img src="media/ros.png" alt="Логотип клиента 8" class="client-img">
-        </div>
-        <div class="client-logo">
-          <img src="media/sams.png" alt="Логотип клиента 9" class="client-img">
-        </div>
-        <div class="client-logo">
-          <img src="media/1c.png" alt="Логотип клиента 10" class="client-img">
+
+        <div class="clients-row clients-row-bottom">
+          <div class="client-logo">
+            <img src="media/kubgu_logo.jpg" alt="КубГУ" class="client-img">
+          </div>
+          <div class="client-logo">
+            <img src="media/rosatom.jpg" alt="Росатом" class="client-img">
+          </div>
+          <div class="client-logo">
+            <img src="media/vtb_logo.jpg" alt="ВТБ" class="client-img">
+          </div>
+          <div class="client-logo">
+            <img src="media/kubgu_logo.jpg" alt="КубГУ" class="client-img">
+          </div>
+          <div class="client-logo">
+            <img src="media/vtb_logo.jpg" alt="ВТБ" class="client-img">
+          </div>
         </div>
       </div>
     </div>

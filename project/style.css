@@ -12,6 +12,12 @@
   object-fit: contain; /* Сохраняет пропорции изображения */
 }
 
+/* Отступ сверху при переходе по якорным ссылкам, чтобы шапка не перекрывала блок */
+section[id],
+div[id] {
+  scroll-margin-top: 90px;
+}
+
 /* Секция формы обратной связи (внизу страницы) */
 .contact-form-section {
   background: #0f0c13; /* Темно-синий/фиолетовый фон */
@@ -202,15 +208,16 @@
   }
 }
 
-/* Блок "С нами работают" (логотипы клиентов) */
+/* Блок "С нами работают" (логотипы клиентов как на втором примере) */
 .clients-section {
   background: white; /* Белый фон */
-  padding: 4rem 2rem; /* Внутренние отступы */
-  color: #1a1a3a; /* Темно-синий цвет текста */
+  padding: 4.5rem 0; /* Вертикальные отступы, по бокам на всю ширину для ленты */
+  color: #0b0c2a; /* Тёмно-синий цвет текста как на примере */
+  overflow: hidden; /* Скрываем выступающие края рядов */
 }
 
 .clients-content {
-  max-width: 1200px; /* Ограничение максимальной ширины */
+  max-width: 100%; /* Во всю ширину экрана */
   margin: 0 auto; /* Центрирование */
 }
 
@@ -219,42 +226,63 @@
   font-weight: 700; /* Жирное начертание */
   text-align: center; /* Центрирование текста */
   margin-bottom: 1rem; /* Отступ снизу */
+  padding: 0 1.5rem; /* Боковые отступы на узких экранах */
 }
 
 .clients-desc {
-  font-size: 1rem; /* Стандартный размер шрифта */
+  max-width: 680px; /* Ограничиваем ширину подзаголовка в две строки */
+  margin: 0 auto 3rem; /* Центрирование и отступ снизу */
+  padding: 0 1.5rem; /* Боковые отступы */
+  font-size: 0.95rem; /* Размер шрифта */
+  line-height: 1.55; /* Межстрочный интервал */
   text-align: center; /* Центрирование текста */
-  color: #666; /* Серый цвет текста */
-  margin-bottom: 3rem; /* Большой отступ снизу */
+  color: #555; /* Серый цвет текста */
 }
 
-/* Сетка логотипов клиентов */
-.clients-grid {
-  display: grid; /* CSS Grid для создания сетки */
-  grid-template-columns: repeat(5, 1fr); /* 5 колонок одинаковой ширины */
-  gap: 1rem; /* Промежуток между элементами */
-  margin-bottom: 3rem; /* Отступ снизу */
+/* Контейнер двух рядов карточек */
+.clients-track-wrapper {
+  display: flex; /* Вертикальный стек из двух рядов */
+  flex-direction: column; /* Расположение рядов сверху вниз */
+  gap: 1.25rem; /* Промежуток между верхним и нижним рядами */
+  width: 100%; /* Ширина во весь экран */
+}
+
+.clients-row {
+  display: flex; /* Горизонтальный ряд карточек */
+  justify-content: center; /* Центрирование ряда */
+  gap: 1.25rem; /* Промежуток между карточками */
+  padding: 0 1rem; /* Небольшой отступ по краям */
+}
+
+/* Лёгкий горизонтальный сдвиг нижнего ряда как на втором скриншоте */
+.clients-row-bottom {
+  transform: translateX(-4rem); /* Сдвиг влево */
 }
 
 .client-logo {
+  flex: 0 0 260px; /* Широкая карточка как на втором примере */
+  height: 145px; /* Фиксированная высота карточки */
   display: flex; /* Flexbox для центрирования логотипа */
   align-items: center; /* Вертикальное центрирование */
   justify-content: center; /* Горизонтальное центрирование */
-  padding: 1rem; /* Внутренние отступы */
-  border: 1px solid #eee; /* Светло-серая рамка */
-  border-radius: 8px; /* Скругление углов */
-  transition: transform 0.3s ease; /* Плавная анимация трансформации */
+  padding: 1.5rem 2rem; /* Внутренние отступы */
+  background: white; /* Чистый белый фон */
+  border: 1px solid #e8eaed; /* Тонкая светло-серая рамка */
+  border-radius: 4px; /* Лёгкое скругление углов */
+  transition: border-color 0.25s ease, box-shadow 0.25s ease; /* Плавный отклик */
 }
 
 .client-logo:hover {
-  transform: translateY(-5px); /* Поднимаем элемент при наведении */
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* Тень при наведении */
+  border-color: #cfd4dc; /* Чуть более заметная рамка при наведении */
+  box-shadow: 0 6px 18px rgba(11, 12, 42, 0.06); /* Мягкая тень */
 }
 
 .client-img {
-  max-width: 100%; /* Максимальная ширина = 100% родителя */
-  height: auto; /* Автоматическая высота для сохранения пропорций */
-  object-fit: contain; /* Сохраняет пропорции изображения */
+  max-width: 170px; /* Ограничиваем размер логотипа внутри карточки */
+  max-height: 85px; /* Ограничиваем высоту логотипа */
+  width: auto; /* Сохраняем пропорции по ширине */
+  height: auto; /* Сохраняем пропорции по высоте */
+  object-fit: contain; /* Вписываем логотип целиком без обрезки */
 }
 
 /* Блок "FAQ" (часто задаваемые вопросы) */
@@ -330,8 +358,56 @@
 
 /* Адаптивность для мобильных устройств */
 @media (max-width: 768px) {
-  .clients-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 колонки на мобильных */
+  .clients-section {
+    padding: 3rem 0; /* Убираем боковые отступы, чтобы края карточек уходили за экран */
+    overflow: hidden; /* Обрезаем выступающие карточки */
+  }
+
+  .clients-title {
+    font-size: 2rem; /* Чуть компактнее заголовок */
+    margin-bottom: 0.75rem;
+  }
+
+  .clients-desc {
+    text-align: left; /* Выравнивание текста по левому краю как на скриншоте */
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+    padding: 0 1.25rem;
+  }
+
+  .clients-track-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem; /* Расстояние между верхним и нижним рядами */
+    width: 100%;
+  }
+
+  .clients-row {
+    display: flex;
+    flex-wrap: nowrap; /* Запрещаем перенос — карточки всегда идут в 1 линию */
+    justify-content: flex-start;
+    gap: 0.75rem; /* Промежуток между карточками */
+    padding: 0;
+    width: max-content;
+    /* Центрируем 2 карточки шириной 155px (310px + 12px gap = 322px) относительно 50% экрана */
+    margin-left: calc(50% - 161px);
+  }
+
+  /* Сдвигаем нижний ряд, чтобы получился «шахматный» порядок как на примере */
+  .clients-row-bottom {
+    transform: none;
+    margin-left: calc(50% - 242px);
+  }
+
+  .client-logo {
+    flex: 0 0 155px; /* Фиксированная ширина карточки, чтобы 2 помещались целиком + края соседних */
+    height: 92px; /* Компактная прямоугольная высота */
+    padding: 0.75rem 1rem; /* Аккуратные внутренние отступы */
+  }
+
+  .client-img {
+    max-width: 115px; /* Подгоняем логотип под новый размер карточки */
+    max-height: 55px;
   }
 
   .faq-question {
@@ -720,7 +796,8 @@
     height: 100px; /* Еще меньше размер фотографии */
   }
 }
-    /* Блок "Тарифы" */
+
+/* Блок "Тарифы" */
 .pricing-section {
   position: relative; /* Для позиционирования фона */
   padding: 5rem 2rem; /* Внутренние отступы */
@@ -761,6 +838,7 @@
 .pricing-cards {
   display: flex; /* Flexbox для расположения карточек */
   justify-content: center; /* Центрирование по горизонтали */
+  align-items: stretch; /* Карточки одинаковой высоты */
   gap: 2rem; /* Промежуток между карточками */
   flex-wrap: wrap; /* Перенос на новую строку при нехватке места */
   margin-bottom: 3rem; /* Отступ снизу */
@@ -768,10 +846,12 @@
 
 .pricing-card {
   background: white; /* Белый фон карточки */
-  padding: 2rem; /* Внутренние отступы */
+  padding: 2.5rem 2rem; /* Внутренние отступы */
   border-radius: 8px; /* Скругление углов */
   box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* Легкая тень */
-  width: 300px; /* Фиксированная ширина */
+  width: 340px; /* Ширина карточки */
+  display: flex; /* Flexbox для прижатия кнопки к низу */
+  flex-direction: column; /* Вертикальное расположение элементов карточки */
   transition: transform 0.3s ease; /* Плавная анимация трансформации */
 }
 
@@ -780,27 +860,67 @@
 }
 
 .pricing-card-highlight {
-  border: 2px solid #ff6b6b; /* Красная рамка для выделенного тарифа */
-  box-shadow: 0 4px 12px rgba(255,107,107,0.1); /* Тень с красным оттенком */
+  transform: scale(1.03); /* Лёгкое выделение центральной карточки по примеру */
+  box-shadow: 0 12px 30px rgba(26,26,58,0.12); /* Более выраженная тень */
+}
+
+.pricing-card-highlight:hover {
+  transform: scale(1.03) translateY(-5px); /* Поднимаем при наведении с сохранением масштаба */
 }
 
 .pricing-card-title {
-  font-size: 1.5rem; /* Размер шрифта */
+  font-size: 1.25rem; /* Размер шрифта */
   font-weight: 700; /* Жирное начертание */
-  color: #ff6b6b; /* Красный цвет */
+  color: #f14d34; /* Акцентный красный цвет как на примере */
   margin-bottom: 1rem; /* Отступ снизу */
-  text-align: center; /* Центрирование текста */
+  text-align: left; /* Выравнивание по левому краю как на примере */
+}
+
+/* Блок цены за час */
+.pricing-price-block {
+  padding-bottom: 1.5rem; /* Отступ до разделительной линии */
+  margin-bottom: 1.5rem; /* Отступ после разделительной линии */
+  border-bottom: 1px solid #e6e6e6; /* Тонкая разделительная линия как на примере */
+}
+
+.pricing-price-row {
+  display: flex; /* Цена и знак валюты рядом */
+  align-items: flex-start; /* Знак валюты у верхнего края цифры */
+  gap: 0.3rem; /* Небольшой отступ между ценой и знаком валюты */
+  line-height: 1; /* Компактная высота строки */
+}
+
+.pricing-price {
+  font-size: 3rem; /* Крупная цена */
+  font-weight: 700; /* Жирное начертание */
+  color: #0b0c2a; /* Тёмно-синий цвет текста */
+  letter-spacing: -0.02em; /* Плотное межбуквенное расстояние */
+}
+
+.pricing-currency {
+  font-size: 1.25rem; /* Размер знака рубля */
+  font-weight: 600; /* Полужирное начертание */
+  color: #0b0c2a; /* Тёмно-синий цвет текста */
+  margin-top: 0.35rem; /* Небольшое смещение вниз */
+}
+
+.pricing-period {
+  font-size: 0.9rem; /* Подпись «в час» */
+  color: #0b0c2a; /* Тёмно-синий цвет текста */
+  margin-top: 0.5rem; /* Отступ сверху */
 }
 
 .pricing-features {
   list-style: none; /* Убираем стандартные маркеры списка */
-  margin-bottom: 1.5rem; /* Отступ снизу */
+  margin-bottom: 2rem; /* Отступ снизу */
   font-size: 0.9rem; /* Размер шрифта */
   line-height: 1.6; /* Межстрочный интервал */
+  color: #222; /* Тёмный цвет текста списка */
+  flex: 1; /* Растягиваем список, чтобы кнопка была внизу */
 }
 
 .pricing-features li {
-  margin-bottom: 0.5rem; /* Отступ между пунктами */
+  margin-bottom: 0.75rem; /* Отступ между пунктами */
   position: relative; /* Для позиционирования псевдоэлемента */
   padding-left: 1.5rem; /* Отступ слева для галочки */
 }
@@ -809,17 +929,20 @@
   content: '✓'; /* Галочка как маркер */
   position: absolute; /* Абсолютное позиционирование */
   left: 0; /* Прижато к левому краю */
-  color: #ff6b6b; /* Красный цвет */
+  color: #f14d34; /* Красный цвет */
   font-weight: bold; /* Жирное начертание */
 }
 
 .pricing-btn {
   display: block; /* Блочный элемент */
   width: 100%; /* Ширина 100% родителя */
-  padding: 0.75rem; /* Внутренние отступы */
-  border: 2px solid #ff6b6b; /* Красная рамка */
-  color: #ff6b6b; /* Красный цвет текста */
+  padding: 0.9rem 1.25rem; /* Внутренние отступы */
+  border: 1.5px solid #f14d34; /* Красная рамка */
+  color: #f14d34; /* Красный цвет текста */
+  background: transparent; /* Прозрачный фон по умолчанию (включая тариф Бизнес) */
   text-decoration: none; /* Убираем подчеркивание */
+  font-size: 0.8rem; /* Размер шрифта кнопки */
+  letter-spacing: 0.05em; /* Разрядка букв как на примере */
   font-weight: 600; /* Полужирное начертание */
   text-align: center; /* Центрирование текста */
   border-radius: 4px; /* Скругление углов */
@@ -827,18 +950,8 @@
 }
 
 .pricing-btn:hover {
-  background: #ff6b6b; /* Красный фон при наведении */
+  background: #f14d34; /* Красный фон при наведении */
   color: white; /* Белый цвет текста при наведении */
-}
-
-.pricing-btn-highlight {
-  background: #ff6b6b; /* Красный фон для выделенной кнопки */
-  color: white; /* Белый цвет текста */
-}
-
-.pricing-btn-highlight:hover {
-  background: #ff4d4d; /* Более темный красный при наведении */
-  border-color: #ff4d4d; /* Более темная рамка при наведении */
 }
 
 .pricing-footer {
@@ -867,9 +980,15 @@
     align-items: center; /* Центрирование элементов */
   }
 
-  .pricing-card {
+  .pricing-card,
+  .pricing-card-highlight {
     width: 100%; /* Ширина 100% родителя */
     max-width: 400px; /* Максимальная ширина */
+    transform: none; /* Сбрасываем масштаб на мобильных */
+  }
+
+  .pricing-card-highlight:hover {
+    transform: translateY(-5px); /* Поднимаем при наведении на мобильных */
   }
 
   .pricing-title {
@@ -877,443 +996,452 @@
   }
 }
 
-    /* Общие стили для всех элементов */
-    * {
-      margin: 0; /* Убираем внешние отступы */
-      padding: 0; /* Убираем внутренние отступы */
-      box-sizing: border-box; /* Размеры включают padding и border */
-    }
+/* Общие стили для всех элементов */
+* {
+  margin: 0; /* Убираем внешние отступы */
+  padding: 0; /* Убираем внутренние отступы */
+  box-sizing: border-box; /* Размеры включают padding и border */
+}
 
-    body {
-      font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Шрифты */
-      color: white; /* Белый цвет текста по умолчанию */
-      overflow-x: hidden; /* Скрываем горизонтальную прокрутку */
-      background: #0f0c13; /* Темный фон для всей страницы */
-    }
+body {
+  font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Шрифты */
+  color: white; /* Белый цвет текста по умолчанию */
+  overflow-x: hidden; /* Скрываем горизонтальную прокрутку */
+  background: #0f0c13; /* Темный фон для всей страницы */
+}
 
-    /* Фоновое видео или изображение */
-    .video-bg {
-      position: fixed; /* Фиксированное позиционирование */
-      top: 0; /* Прижато к верху */
-      left: 0; /* Прижато к левому краю */
-      width: 100%; /* Ширина 100% окна браузера */
-      height: 100%; /* Высота 100% окна браузера */
-      object-fit: cover; /* Заполняет весь контейнер, обрезая видео */
-      z-index: -1; /* Под основным содержимым */
-      opacity: 0.6; /* Полупрозрачность для лучшей читаемости текста */
-    }
+/* Фоновое видео или изображение */
+.video-bg {
+  position: fixed; /* Фиксированное позиционирование */
+  top: 0; /* Прижато к верху */
+  left: 0; /* Прижато к левому краю */
+  width: 100%; /* Ширина 100% окна браузера */
+  height: 100%; /* Высота 100% окна браузера */
+  object-fit: cover; /* Заполняет весь контейнер, обрезая видео */
+  z-index: -1; /* Под основным содержимым */
+  opacity: 0.6; /* Полупрозрачность для лучшей читаемости текста */
+}
 
-    /* Градиент поверх видео для лучшей читаемости текста */
-    .header::before {
-      content: ''; /* Псевдоэлемент */
-      position: absolute; /* Абсолютное позиционирование */
-      top: 0; /* Прижато к верху */
-      left: 0; /* Прижато к левому краю */
-      width: 100%; /* Ширина 100% родителя */
-      height: 100%; /* Высота 100% родителя */
-      background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.8) 100%); /* Градиент */
-      z-index: -1; /* Под текстом, но над видео */
-    }
+/* Градиент поверх видео для лучшей читаемости текста */
+.header::before {
+  content: ''; /* Псевдоэлемент */
+  position: absolute; /* Абсолютное позиционирование */
+  top: 0; /* Прижато к верху */
+  left: 0; /* Прижато к левому краю */
+  width: 100%; /* Ширина 100% родителя */
+  height: 100%; /* Высота 100% родителя */
+  background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.8) 100%); /* Градиент */
+  z-index: -1; /* Под текстом, но над видео */
+}
 
-    /* Верхняя панель (меню) */
-    .top-bar {
-      position: fixed; /* Фиксированное позиционирование */
-      top: 0; /* Прижато к верху окна */
-      left: 0; /* Прижато к левому краю */
-      width: 100%; /* Ширина 100% окна */
-      padding: 1rem 2rem; /* Внутренние отступы */
-      background: rgba(15, 12, 19, 0.7); /* Полупрозрачный темный фон */
-      z-index: 100; /* Высокий z-index для поверх других элементов */
-      display: flex; /* Flexbox для расположения элементов */
-      align-items: center; /* Выравнивание по вертикали по центру */
-      justify-content: center; /* Центрирование по горизонтали */
-    }
+/* Верхняя панель (меню) */
+.top-bar {
+  position: fixed; /* Фиксированное позиционирование */
+  top: 0; /* Прижато к верху окна */
+  left: 0; /* Прижато к левому краю */
+  width: 100%; /* Ширина 100% окна */
+  padding: 1rem 2rem; /* Внутренние отступы */
+  background: rgba(15, 12, 19, 0.7); /* Полупрозрачный темный фон */
+  z-index: 100; /* Высокий z-index для поверх других элементов */
+  display: flex; /* Flexbox для расположения элементов */
+  align-items: center; /* Выравнивание по вертикали по центру */
+  justify-content: center; /* Центрирование по горизонтали */
+}
 
-    .nav-container {
-      display: flex; /* Flexbox для расположения логотипа и меню */
-      align-items: center; /* Выравнивание по вертикали по центру */
-      gap: 1.5rem; /* Промежуток между элементами */
-    }
+.nav-container {
+  display: flex; /* Flexbox для расположения логотипа и меню */
+  align-items: center; /* Выравнивание по вертикали по центру */
+  gap: 1.5rem; /* Промежуток между элементами */
+}
 
-    .logo {
-      display: flex; /* Flexbox для расположения иконки и текста */
-      align-items: center; /* Выравнивание по вертикали по центру */
-      gap: 0.5rem; /* Промежуток между иконкой и текстом */
-      font-size: 1.2rem; /* Размер шрифта */
-      font-weight: bold; /* Жирное начертание */
-      color: white; /* Белый цвет текста */
-      text-decoration: none; /* Убираем подчеркивание */
-    }
+.logo {
+  display: flex; /* Flexbox для расположения иконки и текста */
+  align-items: center; /* Выравнивание по вертикали по центру */
+  gap: 0.5rem; /* Промежуток между иконкой и текстом */
+  font-size: 1.2rem; /* Размер шрифта */
+  font-weight: bold; /* Жирное начертание */
+  color: white; /* Белый цвет текста */
+  text-decoration: none; /* Убираем подчеркивание */
+}
 
-    .logo span {
-      color: #ff6b6b; /* Красный цвет для части текста логотипа */
-    }
+.logo span {
+  color: #ff6b6b; /* Красный цвет для части текста логотипа */
+}
 
-    /* Основное меню навигации */
-    .nav-menu {
-      display: flex; /* Flexbox для горизонтального меню */
-      gap: 1.5rem; /* Промежуток между пунктами меню */
-      list-style: none; /* Убираем стандартные маркеры списка */
-    }
+/* Основное меню навигации */
+.nav-menu {
+  display: flex; /* Flexbox для горизонтального меню */
+  gap: 1.5rem; /* Промежуток между пунктами меню */
+  list-style: none; /* Убираем стандартные маркеры списка */
+}
 
-    .nav-menu li {
-      position: relative; /* Для позиционирования выпадающего меню */
-    }
+.nav-menu li {
+  position: relative; /* Для позиционирования выпадающего меню */
+}
 
-    .nav-menu li a {
-      color: white; /* Белый цвет текста */
-      text-decoration: none; /* Убираем подчеркивание */
-      font-size: 0.9rem; /* Размер шрифта */
-      font-weight: 500; /* Среднее начертание */
-      padding: 0.5rem 0.75rem; /* Внутренние отступы */
-      transition: all 0.3s ease; /* Плавная анимация всех свойств */
-      position: relative; /* Для псевдоэлемента подчеркивания */
-      display: block; /* Блочный элемент */
-    }
+.nav-menu li a {
+  color: white; /* Белый цвет текста */
+  text-decoration: none; /* Убираем подчеркивание */
+  font-size: 0.9rem; /* Размер шрифта */
+  font-weight: 500; /* Среднее начертание */
+  padding: 0.5rem 0.75rem; /* Внутренние отступы */
+  transition: all 0.3s ease; /* Плавная анимация всех свойств */
+  position: relative; /* Для псевдоэлемента подчеркивания */
+  display: block; /* Блочный элемент */
+}
 
-    .nav-menu li a:hover,
-    .nav-menu li a.active {
-      color: #ff6b6b; /* Красный цвет при наведении/активности */
-    }
+.nav-menu li a:hover,
+.nav-menu li a.active {
+  color: #ff6b6b; /* Красный цвет при наведении/активности */
+}
 
-    /* Подчеркивание активной ссылки */
-    .nav-menu li a.active::after {
-      content: ''; /* Псевдоэлемент */
-      position: absolute; /* Абсолютное позиционирование */
-      bottom: -2px; /* Смещение вниз от текста */
-      left: 0; /* Прижато к левому краю */
-      width: 100%; /* Ширина 100% родителя */
-      height: 2px; /* Высота линии */
-      background-color: #ff6b6b; /* Красный цвет линии */
-    }
+/* Подчеркивание активной ссылки */
+.nav-menu li a.active::after {
+  content: ''; /* Псевдоэлемент */
+  position: absolute; /* Абсолютное позиционирование */
+  bottom: -2px; /* Смещение вниз от текста */
+  left: 0; /* Прижато к левому краю */
+  width: 100%; /* Ширина 100% родителя */
+  height: 2px; /* Высота линии */
+  background-color: #ff6b6b; /* Красный цвет линии */
+}
 
-    /* Выпадающее меню */
-    .dropdown-menu {
-      position: absolute; /* Абсолютное позиционирование */
-      top: 100%; /* Под пунктом меню */
-      left: 0; /* Прижато к левому краю родителя */
-      background: #ff4d4d; /* Красный фон */
-      min-width: 200px; /* Минимальная ширина */
-      box-shadow: 0 4px 8px rgba(0,0,0,0.3); /* Тень */
-      border-radius: 4px; /* Скругление углов */
-      opacity: 0; /* Прозрачность 0 (скрыто) */
-      visibility: hidden; /* Невидимо (не занимает место) */
-      transform: translateY(-10px); /* Сдвинуто вверх на 10px */
-      transition: all 0.3s ease; /* Плавная анимация всех свойств */
-      z-index: 1000; /* Высокий z-index */
-      padding: 0.5rem 0; /* Внутренние отступы сверху/снизу */
-    }
+/* Выпадающее меню */
+.dropdown-menu {
+  position: absolute; /* Абсолютное позиционирование */
+  top: 100%; /* Под пунктом меню */
+  left: 0; /* Прижато к левому краю родителя */
+  list-style: none; /* Убираем маркеры списка */
+  background: #ff4d4d; /* Красный фон */
+  min-width: 220px; /* Минимальная ширина */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3); /* Тень */
+  border-radius: 4px; /* Скругление углов */
+  opacity: 0; /* Прозрачность 0 (скрыто) */
+  visibility: hidden; /* Невидимо (не занимает место) */
+  transform: translateY(-10px); /* Сдвинуто вверх на 10px */
+  transition: all 0.3s ease; /* Плавная анимация всех свойств */
+  z-index: 1000; /* Высокий z-index */
+  padding: 0.5rem 0; /* Внутренние отступы сверху/снизу */
+}
 
-    /* Показываем выпадающее меню при наведении на родительский li */
-    .nav-menu li:hover .dropdown-menu {
-      opacity: 1; /* Полная непрозрачность */
-      visibility: visible; /* Делаем видимым */
-      transform: translateY(0); /* Возвращаем на место */
-    }
+/* Показываем выпадающее меню при наведении или клике на планшете */
+.nav-menu li:hover .dropdown-menu,
+.nav-menu li.active-dropdown .dropdown-menu {
+  opacity: 1; /* Полная непрозрачность */
+  visibility: visible; /* Делаем видимым */
+  transform: translateY(0); /* Возвращаем на место */
+}
 
-    .dropdown-menu a {
-      color: white; /* Белый цвет текста */
-      padding: 0.75rem 1.5rem; /* Внутренние отступы */
-      display: block; /* Блочный элемент */
-      text-decoration: none; /* Убираем подчеркивание */
-      font-weight: 500; /* Среднее начертание */
-      transition: background 0.2s; /* Плавная анимация фона */
-    }
+.nav-menu .dropdown-menu a {
+  color: #ffffff; /* Белый цвет текста, чтобы не сливался с красным фоном */
+  padding: 0.75rem 1.5rem; /* Внутренние отступы */
+  display: block; /* Блочный элемент */
+  text-decoration: none; /* Убираем подчеркивание */
+  font-weight: 500; /* Среднее начертание */
+  transition: background 0.2s, padding-left 0.2s; /* Плавная анимация */
+}
 
-    .dropdown-menu a:hover {
-      background: rgba(255,255,255,0.1); /* Слегка белый фон при наведении */
-    }
+.nav-menu .dropdown-menu a:hover,
+.nav-menu .dropdown-menu a.active {
+  color: #ffffff; /* Сохраняем белый цвет текста, чтобы не сливался с фоном */
+  background: #d93636; /* Тёмно-красный фон при наведении */
+  padding-left: 1.75rem; /* Лёгкий сдвиг вправо при наведении */
+}
 
-    /* Основной контент шапки (hero section) */
-    .main-content {
-      position: relative; /* Для z-index */
-      padding: 8rem 2rem 2rem; /* Отступы: 8rem сверху (чтобы не под меню), 2rem по бокам и снизу */
-      max-width: 1200px; /* Ограничение максимальной ширины */
-      margin: 0 auto; /* Центрирование по горизонтали */
-      display: flex; /* Flexbox для расположения текста и статистики */
-      align-items: flex-start; /* Выравнивание по верхнему краю */
-      gap: 3rem; /* Промежуток между колонками */
-    }
+.nav-menu .dropdown-menu a.active::after {
+  display: none; /* Убираем нижнюю линию в выпадающем списке */
+}
 
-    .hero-text {
-      max-width: 500px; /* Ограничение максимальной ширины текста */
-    }
+/* Основной контент шапки (hero section) */
+.main-content {
+  position: relative; /* Для z-index */
+  padding: 8rem 2rem 2rem; /* Отступы: 8rem сверху (чтобы не под меню), 2rem по бокам и снизу */
+  max-width: 1200px; /* Ограничение максимальной ширины */
+  margin: 0 auto; /* Центрирование по горизонтали */
+  display: flex; /* Flexbox для расположения текста и статистики */
+  align-items: flex-start; /* Выравнивание по верхнему краю */
+  gap: 3rem; /* Промежуток между колонками */
+}
 
-    .hero-text h1 {
-      font-size: 3.5rem; /* Очень крупный размер шрифта */
-      line-height: 1.1; /* Межстрочный интервал */
-      margin-bottom: 1rem; /* Отступ снизу */
-      font-weight: 700; /* Жирное начертание */
-    }
+.hero-text {
+  max-width: 500px; /* Ограничение максимальной ширины текста */
+}
 
-    .hero-text p {
-      font-size: 1.1rem; /* Размер шрифта */
-      margin-bottom: 2rem; /* Отступ снизу */
-      line-height: 1.6; /* Межстрочный интервал */
-    }
+.hero-text h1 {
+  font-size: 3.5rem; /* Очень крупный размер шрифта */
+  line-height: 1.1; /* Межстрочный интервал */
+  margin-bottom: 1rem; /* Отступ снизу */
+  font-weight: 700; /* Жирное начертание */
+}
 
-    /* Основная кнопка */
-    .btn {
-      display: inline-block; /* Строчно-блочный элемент */
-      padding: 0.75rem 2rem; /* Внутренние отступы */
-      border: 2px solid #ff6b6b; /* Красная рамка */
-      color: #ff6b6b; /* Красный цвет текста */
-      text-decoration: none; /* Убираем подчеркивание */
-      font-weight: 600; /* Полужирное начертание */
-      transition: all 0.3s ease; /* Плавная анимация всех свойств */
-      border-radius: 4px; /* Скругление углов */
-      background: transparent; /* Прозрачный фон */
-    }
+.hero-text p {
+  font-size: 1.1rem; /* Размер шрифта */
+  margin-bottom: 2rem; /* Отступ снизу */
+  line-height: 1.6; /* Межстрочный интервал */
+}
 
-    .btn:hover {
-      background: #ff6b6b; /* Красный фон при наведении */
-      color: white; /* Белый цвет текста при наведении */
-    }
+/* Основная кнопка */
+.btn {
+  display: inline-block; /* Строчно-блочный элемент */
+  padding: 0.75rem 2rem; /* Внутренние отступы */
+  border: 2px solid #ff6b6b; /* Красная рамка */
+  color: #ff6b6b; /* Красный цвет текста */
+  text-decoration: none; /* Убираем подчеркивание */
+  font-weight: 600; /* Полужирное начертание */
+  transition: all 0.3s ease; /* Плавная анимация всех свойств */
+  border-radius: 4px; /* Скругление углов */
+  background: transparent; /* Прозрачный фон */
+}
 
-    /* Статистика в шапке */
-    .stats {
-      display: grid; /* CSS Grid для создания сетки */
-      grid-template-columns: repeat(3, 1fr); /* 3 колонки одинаковой ширины */
-      gap: 2rem; /* Промежуток между элементами */
-      max-width: 500px; /* Ограничение максимальной ширины */
-    }
+.btn:hover {
+  background: #ff6b6b; /* Красный фон при наведении */
+  color: white; /* Белый цвет текста при наведении */
+}
 
-    .stat-item {
-      display: flex; /* Flexbox для расположения числа и описания */
-      flex-direction: column; /* Вертикальное расположение */
-      align-items: flex-start; /* Выравнивание по левому краю */
-      padding-left: 1rem; /* Отступ слева для линии */
-      border-left: 3px solid #ff6b6b; /* Красная вертикальная линия слева */
-    }
+/* Статистика в шапке */
+.stats {
+  display: grid; /* CSS Grid для создания сетки */
+  grid-template-columns: repeat(3, 1fr); /* 3 колонки одинаковой ширины */
+  gap: 2rem; /* Промежуток между элементами */
+  max-width: 500px; /* Ограничение максимальной ширины */
+}
 
-    .stat-number {
-      font-size: 2.5rem; /* Крупный размер шрифта для чисел */
-      font-weight: 700; /* Жирное начертание */
-      margin-bottom: 0.5rem; /* Отступ снизу */
-      display: flex; /* Flexbox для числа и иконки кубка */
-      align-items: center; /* Выравнивание по вертикали по центру */
-      gap: 0.5rem; /* Промежуток между числом и иконкой */
-    }
+.stat-item {
+  display: flex; /* Flexbox для расположения числа и описания */
+  flex-direction: column; /* Вертикальное расположение */
+  align-items: flex-start; /* Выравнивание по левому краю */
+  padding-left: 1rem; /* Отступ слева для линии */
+  border-left: 3px solid #ff6b6b; /* Красная вертикальная линия слева */
+}
 
-    .stat-desc {
-      font-size: 0.9rem; /* Размер шрифта */
-      line-height: 1.4; /* Межстрочный интервал */
-      color: #ccc; /* Светло-серый цвет текста */
-    }
+.stat-number {
+  font-size: 2.5rem; /* Крупный размер шрифта для чисел */
+  font-weight: 700; /* Жирное начертание */
+  margin-bottom: 0.5rem; /* Отступ снизу */
+  display: flex; /* Flexbox для числа и иконки кубка */
+  align-items: center; /* Выравнивание по вертикали по центру */
+  gap: 0.5rem; /* Промежуток между числом и иконкой */
+}
 
-    /* Картинка кубка рядом с #1 */
-    .trophy-icon {
-      width: 30px; /* Ширина иконки */
-      height: auto; /* Автоматическая высота */
-    }
+.stat-desc {
+  font-size: 0.9rem; /* Размер шрифта */
+  line-height: 1.4; /* Межстрочный интервал */
+  color: #ccc; /* Светло-серый цвет текста */
+}
 
-    /* Блок услуг ниже шапки */
-    .services-section {
-      background: white; /* Белый фон */
-      padding: 4rem 2rem; /* Внутренние отступы */
-      color: #1a1a3a; /* Темно-синий цвет текста */
-    }
+/* Картинка кубка рядом с #1 */
+.trophy-icon {
+  width: 30px; /* Ширина иконки */
+  height: auto; /* Автоматическая высота */
+}
 
-    .services-section h2 {
-      font-size: 2.5rem; /* Крупный размер шрифта */
-      font-weight: 700; /* Жирное начертание */
-      margin-bottom: 1rem; /* Отступ снизу */
-      text-align: center; /* Центрирование текста */
-    }
+/* Блок услуг ниже шапки */
+.services-section {
+  background: white; /* Белый фон */
+  padding: 4rem 2rem; /* Внутренние отступы */
+  color: #1a1a3a; /* Темно-синий цвет текста */
+}
 
-    .services-section p {
-      font-size: 1rem; /* Размер шрифта */
-      margin-bottom: 3rem; /* Отступ снизу */
-      text-align: center; /* Центрирование текста */
-      color: #666; /* Серый цвет текста */
-    }
+.services-section h2 {
+  font-size: 2.5rem; /* Крупный размер шрифта */
+  font-weight: 700; /* Жирное начертание */
+  margin-bottom: 1rem; /* Отступ снизу */
+  text-align: center; /* Центрирование текста */
+}
 
-    /* Сетка услуг (8 элементов) */
-    .services-grid {
-      display: grid; /* CSS Grid для создания сетки */
-      grid-template-columns: repeat(4, 1fr); /* 4 колонки */
-      gap: 2rem; /* Промежуток между элементами */
-      max-width: 1200px; /* Ограничение максимальной ширины */
-      margin: 0 auto; /* Центрирование */
-    }
+.services-section p {
+  font-size: 1rem; /* Размер шрифта */
+  margin-bottom: 3rem; /* Отступ снизу */
+  text-align: center; /* Центрирование текста */
+  color: #666; /* Серый цвет текста */
+}
 
-    .service-item {
-      text-align: center; /* Центрирование содержимого */
-      padding: 1.5rem; /* Внутренние отступы */
-      border-radius: 8px; /* Скругление углов */
-      transition: transform 0.3s ease; /* Плавная анимация трансформации */
-    }
+/* Сетка услуг (8 элементов) */
+.services-grid {
+  display: grid; /* CSS Grid для создания сетки */
+  grid-template-columns: repeat(4, 1fr); /* 4 колонки */
+  gap: 2rem; /* Промежуток между элементами */
+  max-width: 1200px; /* Ограничение максимальной ширины */
+  margin: 0 auto; /* Центрирование */
+}
 
-    .service-item:hover {
-      transform: translateY(-5px); /* Поднимаем элемент при наведении */
-    }
+.service-item {
+  text-align: center; /* Центрирование содержимого */
+  padding: 1.5rem; /* Внутренние отступы */
+  border-radius: 8px; /* Скругление углов */
+  transition: transform 0.3s ease; /* Плавная анимация трансформации */
+}
 
-    .service-icon {
-      width: 60px; /* Ширина иконки */
-      height: auto; /* Автоматическая высота */
-      margin: 0 auto 1rem; /* Центрирование и отступ снизу */
-    }
+.service-item:hover {
+  transform: translateY(-5px); /* Поднимаем элемент при наведении */
+}
 
-    .service-title {
-      font-size: 1rem; /* Размер шрифта */
-      font-weight: 600; /* Полужирное начертание */
-      margin-bottom: 0.5rem; /* Отступ снизу */
-    }
+.service-icon {
+  width: 60px; /* Ширина иконки */
+  height: auto; /* Автоматическая высота */
+  margin: 0 auto 1rem; /* Центрирование и отступ снизу */
+}
 
-    .service-desc {
-      font-size: 0.9rem; /* Размер шрифта */
-      color: #555; /* Темно-серый цвет текста */
-      line-height: 1.5; /* Межстрочный интервал */
-    }
+.service-title {
+  font-size: 1rem; /* Размер шрифта */
+  font-weight: 600; /* Полужирное начертание */
+  margin-bottom: 0.5rem; /* Отступ снизу */
+}
 
-    /* Блок "Поддержка от Drupal-coder" */
-    .support-section {
-      background: white; /* Белый фон */
-      padding: 4rem 2rem 6rem; /* Отступы: 4rem сверху, 2rem по бокам, 6rem снизу */
-      color: #1a1a3a; /* Темно-синий цвет текста */
-      position: relative; /* Для z-index */
-      z-index: 10; /* Выше фона */
-    }
+.service-desc {
+  font-size: 0.9rem; /* Размер шрифта */
+  color: #555; /* Темно-серый цвет текста */
+  line-height: 1.5; /* Межстрочный интервал */
+}
 
-    .support-section h2 {
-      font-size: 2rem; /* Размер шрифта */
-      font-weight: 700; /* Жирное начертание */
-      margin-bottom: 2rem; /* Отступ снизу */
-      text-align: center; /* Центрирование текста */
-    }
+/* Блок "Поддержка от Drupal-coder" */
+.support-section {
+  background: white; /* Белый фон */
+  padding: 4rem 2rem 6rem; /* Отступы: 4rem сверху, 2rem по бокам, 6rem снизу */
+  color: #1a1a3a; /* Темно-синий цвет текста */
+  position: relative; /* Для z-index */
+  z-index: 10; /* Выше фона */
+}
 
-    /* Сетка преимуществ поддержки (8 карточек) */
-    .support-grid {
-      display: grid; /* CSS Grid для создания сетки */
-      grid-template-columns: repeat(4, 1fr); /* 4 колонки */
-      gap: 1.5rem; /* Промежуток между элементами */
-      max-width: 1200px; /* Ограничение максимальной ширины */
-      margin: 0 auto; /* Центрирование */
-      position: relative; /* Для z-index */
-      z-index: 10; /* Выше фона */
-    }
+.support-section h2 {
+  font-size: 2rem; /* Размер шрифта */
+  font-weight: 700; /* Жирное начертание */
+  margin-bottom: 2rem; /* Отступ снизу */
+  text-align: center; /* Центрирование текста */
+}
 
-    .support-card {
-      background: white; /* Белый фон карточки */
-      padding: 1.5rem; /* Внутренние отступы */
-      border-radius: 8px; /* Скругление углов */
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Легкая тень */
-      position: relative; /* Для позиционирования иконки */
-      overflow: hidden; /* Скрываем выходящее за границы содержимое */
-      transition: transform 0.3s ease; /* Плавная анимация трансформации */
-      z-index: 10; /* Выше фона */
-    }
+/* Сетка преимуществ поддержки (8 карточек) */
+.support-grid {
+  display: grid; /* CSS Grid для создания сетки */
+  grid-template-columns: repeat(4, 1fr); /* 4 колонки */
+  gap: 1.5rem; /* Промежуток между элементами */
+  max-width: 1200px; /* Ограничение максимальной ширины */
+  margin: 0 auto; /* Центрирование */
+  position: relative; /* Для z-index */
+  z-index: 10; /* Выше фона */
+}
 
-    .support-card:hover {
-      transform: translateY(-5px); /* Поднимаем карточку при наведении */
-    }
+.support-card {
+  background: white; /* Белый фон карточки */
+  padding: 1.5rem; /* Внутренние отступы */
+  border-radius: 8px; /* Скругление углов */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Легкая тень */
+  position: relative; /* Для позиционирования иконки */
+  overflow: hidden; /* Скрываем выходящее за границы содержимое */
+  transition: transform 0.3s ease; /* Плавная анимация трансформации */
+  z-index: 10; /* Выше фона */
+}
 
-    .card-number {
-      font-size: 0.9rem; /* Размер шрифта */
-      font-weight: 600; /* Полужирное начертание */
-      color: #999; /* Серый цвет */
-      margin-bottom: 0.5rem; /* Отступ снизу */
-    }
+.support-card:hover {
+  transform: translateY(-5px); /* Поднимаем карточку при наведении */
+}
 
-    .card-title {
-      font-size: 1rem; /* Размер шрифта */
-      font-weight: 600; /* Полужирное начертание */
-      margin-bottom: 0.5rem; /* Отступ снизу */
-      color: #1a1a3a; /* Темно-синий цвет */
-    }
+.card-number {
+  font-size: 0.9rem; /* Размер шрифта */
+  font-weight: 600; /* Полужирное начертание */
+  color: #999; /* Серый цвет */
+  margin-bottom: 0.5rem; /* Отступ снизу */
+}
 
-    .card-desc {
-      font-size: 0.9rem; /* Размер шрифта */
-      color: #555; /* Темно-серый цвет текста */
-      line-height: 1.5; /* Межстрочный интервал */
-      margin-bottom: 1rem; /* Отступ снизу */
-    }
+.card-title {
+  font-size: 1rem; /* Размер шрифта */
+  font-weight: 600; /* Полужирное начертание */
+  margin-bottom: 0.5rem; /* Отступ снизу */
+  color: #1a1a3a; /* Темно-синий цвет */
+}
 
-    .card-icon {
-      position: absolute; /* Абсолютное позиционирование */
-      bottom: 0.5rem; /* Отступ снизу */
-      right: 0.5rem; /* Отступ справа */
-      width: 30px; /* Ширина иконки */
-      height: auto; /* Автоматическая высота */
-    }
+.card-desc {
+  font-size: 0.9rem; /* Размер шрифта */
+  color: #555; /* Темно-серый цвет текста */
+  line-height: 1.5; /* Межстрочный интервал */
+  margin-bottom: 1rem; /* Отступ снизу */
+}
 
-    /* Блок "Экспертиза в Drupal" */
-    .expertise-section {
-      background: #0f0c13; /* Темный фон */
-      padding: 4rem 2rem; /* Внутренние отступы */
-      color: white; /* Белый цвет текста */
-      position: relative; /* Для z-index */
-      z-index: 5; /* Ниже карточек поддержки */
-      overflow: hidden; /* Скрываем выходящее за границы содержимое */
-    }
+.card-icon {
+  position: absolute; /* Абсолютное позиционирование */
+  bottom: 0.5rem; /* Отступ снизу */
+  right: 0.5rem; /* Отступ справа */
+  width: 30px; /* Ширина иконки */
+  height: auto; /* Автоматическая высота */
+}
 
-    .expertise-content {
-      max-width: 1200px; /* Ограничение максимальной ширины */
-      margin: 0 auto; /* Центрирование */
-      display: flex; /* Flexbox для расположения изображения и текста */
-      align-items: flex-start; /* Выравнивание по верхнему краю */
-      gap: 3rem; /* Промежуток между изображением и текстом */
-      position: relative; /* Для z-index */
-    }
+/* Блок "Экспертиза в Drupal" */
+.expertise-section {
+  background: #0f0c13; /* Темный фон */
+  padding: 4rem 2rem; /* Внутренние отступы */
+  color: white; /* Белый цвет текста */
+  position: relative; /* Для z-index */
+  z-index: 5; /* Ниже карточек поддержки */
+  overflow: hidden; /* Скрываем выходящее за границы содержимое */
+}
 
-    .expertise-image {
-      flex: 0 0 400px; /* Фиксированная ширина 400px */
-      position: relative; /* Для z-index */
-      z-index: 20; /* Выше текста */
-    }
+.expertise-content {
+  max-width: 1200px; /* Ограничение максимальной ширины */
+  margin: 0 auto; /* Центрирование */
+  display: flex; /* Flexbox для расположения изображения и текста */
+  align-items: flex-start; /* Выравнивание по верхнему краю */
+  gap: 3rem; /* Промежуток между изображением и текстом */
+  position: relative; /* Для z-index */
+}
 
-    .expertise-image img {
-      width: 100%; /* Ширина 100% родителя */
-      height: auto; /* Автоматическая высота */
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3); /* Тень */
-      position: relative; /* Для z-index */
-      z-index: 20; /* Выше текста */
-    }
+.expertise-image {
+  flex: 0 0 400px; /* Фиксированная ширина 400px */
+  position: relative; /* Для z-index */
+  z-index: 20; /* Выше текста */
+}
 
-    .expertise-image img {
-      position: relative; /* Для позиционирования */
-      top: 0; /* Сброс смещения сверху */
-      z-index: 20; /* Выше текста */
-    }
+.expertise-image img {
+  width: 100%; /* Ширина 100% родителя */
+  height: auto; /* Автоматическая высота */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3); /* Тень */
+  position: relative; /* Для z-index */
+  z-index: 20; /* Выше текста */
+}
 
-    .expertise-text {
-      flex: 1; /* Занимает всё доступное пространство */
-      position: relative; /* Для z-index */
-      z-index: 10; /* Ниже изображения */
-    }
+.expertise-image img {
+  position: relative; /* Для позиционирования */
+  top: 0; /* Сброс смещения сверху */
+  z-index: 20; /* Выше текста */
+}
 
-    .expertise-text h2 {
-      font-size: 2.5rem; /* Крупный размер шрифта */
-      font-weight: 700; /* Жирное начертание */
-      margin-bottom: 1rem; /* Отступ снизу */
-    }
+.expertise-text {
+  flex: 1; /* Занимает всё доступное пространство */
+  position: relative; /* Для z-index */
+  z-index: 10; /* Ниже изображения */
+}
 
-    .expertise-list {
-      display: grid; /* CSS Grid для создания сетки */
-      grid-template-columns: repeat(2, 1fr); /* 2 колонки */
-      gap: 1.5rem; /* Промежуток между элементами */
-      margin-top: 1.5rem; /* Отступ сверху */
-    }
+.expertise-text h2 {
+  font-size: 2.5rem; /* Крупный размер шрифта */
+  font-weight: 700; /* Жирное начертание */
+  margin-bottom: 1rem; /* Отступ снизу */
+}
 
-    .expertise-item {
-      padding-left: 1rem; /* Отступ слева для линии */
-      border-left: 3px solid #ff6b6b; /* Красная вертикальная линия */
-    }
+.expertise-list {
+  display: grid; /* CSS Grid для создания сетки */
+  grid-template-columns: repeat(2, 1fr); /* 2 колонки */
+  gap: 1.5rem; /* Промежуток между элементами */
+  margin-top: 1.5rem; /* Отступ сверху */
+}
 
-    .expertise-item p {
-      font-size: 0.9rem; /* Размер шрифта */
-      line-height: 1.6; /* Межстрочный интервал */
-    }
+.expertise-item {
+  padding-left: 1rem; /* Отступ слева для линии */
+  border-left: 3px solid #ff6b6b; /* Красная вертикальная линия */
+}
 
-    /* Специальный класс для нижних карточек поддержки (перекрывают экспертизу) */
-    .bottom-card {
-      position: relative; /* Для z-index */
-      z-index: 20; /* Выше блока экспертизы */
-      margin-top: rem; /* Отступ сверху (значение не указано, возможно ошибка) */
-      box-shadow: 0 10px 20px rgba(0,0,0,0.2); /* Более выраженная тень */
-    }
+.expertise-item p {
+  font-size: 0.9rem; /* Размер шрифта */
+  line-height: 1.6; /* Межстрочный интервал */
+}
 
-    /* Адаптивность */
+/* Специальный класс для нижних карточек поддержки (перекрывают экспертизу) */
+.bottom-card {
+  position: relative; /* Для z-index */
+  z-index: 20; /* Выше блока экспертизы */
+  margin-top: 0; /* Сброшено некорректное значение margin-top: rem */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2); /* Более выраженная тень */
+}
+
+/* Адаптивность */
 
 /* Планшеты и меньше (до 992px) */
 @media (max-width: 992px) {
@@ -1376,82 +1504,39 @@
 
 /* Мобильные устройства (до 768px) */
 @media (max-width: 768px) {
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 колонки */
-    gap: 1.5rem; /* Уменьшаем промежуток */
+  .cases-grid {
+    grid-template-columns: 1fr; /* 1 колонка на мобильных */
+    gap: 1.5rem;
   }
 
-  .service-item {
-    padding: 1rem; /* Уменьшаем отступы */
-    border-radius: 8px; /* Скругление углов */
-    transition: transform 0.3s ease; /* Плавная анимация */
-    text-align: center; /* Центрирование содержимого */
+  .case-card {
+    height: 280px; /* Компактная высота карточки для мобильного экрана */
+    width: 100%;
   }
 
-  .service-icon {
-    width: 50px; /* Уменьшаем размер иконки */
-    height: auto; /* Автоматическая высота */
-    margin: 0 auto 0.5rem; /* Центрирование и уменьшенный отступ */
+  .case-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* Картинка снова на всю карточку, как на десктопе */
+    object-fit: cover;
   }
 
-  .service-title {
-    font-size: 0.9rem; /* Уменьшаем размер шрифта */
-    font-weight: 600; /* Полужирное начертание */
-    margin-bottom: 0.5rem; /* Отступ снизу */
-    line-height: 1.4; /* Межстрочный интервал */
+  .case-text {
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
   }
 
-  .service-desc {
-    font-size: 0.8rem; /* Уменьшаем размер шрифта */
-    color: #555; /* Темно-серый цвет текста */
-    line-height: 1.6; /* Межстрочный интервал */
+  .case-title {
+    font-size: 0.95rem;
   }
 
-  /* Адаптация тарифов */
-  .pricing-cards {
-    flex-direction: column; /* Вертикальное расположение карточек */
-    align-items: center; /* Центрирование элементов */
-    gap: 1.5rem; /* Уменьшаем промежуток */
-  }
-
-  .pricing-card {
-    width: 100%; /* Ширина 100% родителя */
-    max-width: 400px; /* Максимальная ширина */
-  }
-
-  .pricing-title {
-    font-size: 2rem; /* Уменьшаем размер заголовка */
+  .case-desc {
+    font-size: 0.82rem;
+    line-height: 1.45;
   }
 }
-
-/* Мелкие мобильные устройства (до 576px) */
-@media (max-width: 576px) {
-  .hero-text h1 {
-    font-size: 2.5rem; /* Уменьшаем размер заголовка */
-  }
-
-  .stat-number {
-    font-size: 2rem; /* Уменьшаем размер чисел */
-  }
-
-  .services-grid,
-  .support-grid {
-    grid-template-columns: 1fr; /* 1 колонка на очень маленьких экранах */
-  }
-
-  .services-section h2 {
-    font-size: 1.8rem; /* Уменьшаем размер заголовка услуг */
-  }
-
-  .expertise-section h2 {
-    font-size: 2rem; /* Уменьшаем размер заголовка экспертизы */
-  }
-
-  .expertise-image img {
-    transform: translateY(0); /* Сбрасываем трансформацию */
-  }
-}
-
 /* === МОБИЛЬНОЕ МЕНЮ === */
 
 .mobile-menu-toggle {
@@ -1648,4 +1733,160 @@
   background: #999; /* Серый фон */
   cursor: not-allowed; /* Курсор "недоступно" */
   opacity: 0.6; /* Полупрозрачность */
+}
+/* Финальная центровка двух рядов логотипов на мобильных экранах */
+@media (max-width: 768px) {
+  .clients-section {
+    padding: 3rem 0;
+    overflow: hidden;
+  }
+
+  .clients-track-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .clients-row {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+    width: max-content;
+    /* Центрируем ряд по центру экрана (50%), затем сдвигаем на ширину 1 карточки + пол-gap */
+    position: relative;
+    left: 50%;
+    transform: translateX(calc(-155px - 0.375rem));
+  }
+
+  /* Нижний ряд смещаем ещё на пол-карточки влево для кирпичного ритма */
+  .clients-row-bottom {
+    transform: translateX(calc(-155px - 0.375rem - 77.5px));
+  }
+
+  .client-logo {
+    flex: 0 0 155px;
+    height: 92px;
+    padding: 0.75rem 1rem;
+  }
+
+  .client-img {
+    max-width: 115px;
+    max-height: 55px;
+  }
+}/* Надёжная центровка 2 карточек по центру с выглядывающими соседями на любом экране <= 768px */
+@media (max-width: 768px) {
+  .clients-section {
+    padding: 3rem 0 !important;
+    overflow: hidden !important;
+  }
+
+  .clients-track-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .clients-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: max-content !important;
+    position: static !important;
+    left: auto !important;
+    transform: none !important;
+  }
+
+  /* Нижний ряд сдвигаем на ширину 1 карточки + половину gap, чтобы получить шахматный порядок */
+  .clients-row-bottom {
+    transform: translateX(calc(-155px - 0.375rem)) !important;
+  }
+
+  .client-logo {
+    flex: 0 0 155px !important;
+    width: 155px !important;
+    height: 92px !important;
+    padding: 0.75rem 1rem !important;
+    background: #fff !important;
+    border: 1px solid #e8eaed !important;
+    border-radius: 4px !important;
+  }
+
+  .client-img {
+    max-width: 115px !important;
+    max-height: 55px !important;
+  }
+}/* Аккуратная центровка 2 карточек в ряд на мобильных экранах (включая 375px–648px) */
+@media (max-width: 768px) {
+  .clients-section {
+    padding: 3rem 1rem !important;
+    overflow: hidden !important;
+  }
+
+  .clients-title {
+    font-size: 2rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .clients-desc {
+    text-align: left !important;
+    font-size: 0.95rem !important;
+    margin-bottom: 2rem !important;
+    padding: 0 !important;
+  }
+
+  .clients-track-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.9rem !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .clients-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.9rem !important;
+    width: max-content !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    position: static !important;
+    left: auto !important;
+    transform: none !important;
+  }
+
+  /* Ровный шахматный сдвиг нижнего ряда ровно на пол-карточки + пол-промежутка */
+  .clients-row-bottom {
+    transform: translateX(calc(-82.5px - 0.45rem)) !important;
+  }
+
+  .client-logo {
+    flex: 0 0 165px !important;
+    width: 165px !important;
+    height: 96px !important;
+    padding: 0.85rem 1rem !important;
+    background: #fff !important;
+    border: 1px solid #e6e8ec !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+
+  .client-img {
+    max-width: 120px !important;
+    max-height: 58px !important;
+  }
 }
