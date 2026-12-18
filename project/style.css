@@ -1890,3 +1890,335 @@ body {
     max-height: 58px !important;
   }
 }
+
+/* =====================================================
+   ОБЩАЯ НАВИГАЦИЯ: один список на компьютере и телефоне
+   ===================================================== */
+.top-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1200;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 24px;
+  background: rgba(5, 5, 5, .96);
+  display: block;
+}
+.top-bar .nav-container {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 42px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.top-bar .logo { margin: 0; }
+.top-bar .logo-img {
+  display: block;
+  width: 150px;
+  max-width: 48vw;
+  height: auto;
+  max-height: 38px;
+  object-fit: contain;
+}
+/* На компьютере горизонтальное меню располагается справа от логотипа. */
+.top-bar .desktop-nav-menu { display: flex; }
+.mobile-menu-toggle {
+  display: flex !important;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  margin: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1202;
+}
+.mobile-menu-toggle .hamburger-line {
+  display: block;
+  width: 25px;
+  height: 2px;
+  margin: 0;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.mobile-menu-toggle.active .hamburger-line:first-child { transform: translateY(7px) rotate(45deg); }
+.mobile-menu-toggle.active .hamburger-line:nth-child(2) { opacity: 0; }
+.mobile-menu-toggle.active .hamburger-line:last-child { transform: translateY(-7px) rotate(-45deg); }
+.mobile-nav-menu {
+  display: block;
+  position: fixed;
+  top: 62px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1199;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  padding: 0 0 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, .97);
+  transform: translateY(-8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+}
+.mobile-nav-menu.active {
+  left: 0;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.mobile-nav-menu ul {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mobile-nav-menu li {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+.mobile-nav-menu a,
+.mobile-nav-menu .dropdown-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 39px;
+  margin: 0;
+  padding: 10px 24px;
+  color: #f2f2f2;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+.mobile-nav-menu a.active { color: #e87524; }
+.mobile-nav-menu .dropdown-toggle::after {
+  content: '';
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  margin-left: 12px;
+  border-right: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .2s ease;
+}
+.mobile-nav-menu .dropdown-toggle.active::after {
+  transform: rotate(225deg) translate(-1px, -1px);
+}
+.mobile-nav-menu .dropdown-submenu {
+  display: none;
+  padding: 0 0 4px;
+  background: rgba(255,255,255,.035);
+}
+.mobile-nav-menu .dropdown-submenu.active { display: block; }
+.mobile-nav-menu .dropdown-submenu li { border-bottom: 0; }
+.mobile-nav-menu .dropdown-submenu a {
+  min-height: 32px;
+  padding: 7px 24px 7px 44px;
+  color: #ccc;
+}
+body.navigation-open { overflow: hidden; }
+
+@media (max-width: 768px) {
+  .top-bar {
+    top: auto;
+    bottom: 0;
+    padding: 5px 14px;
+    border-top: 1px solid rgba(255,255,255,.35);
+    box-shadow: 0 -3px 12px rgba(0,0,0,.35);
+  }
+  .top-bar .nav-container { min-height: 44px; }
+  .top-bar .logo-img { width: 148px; max-height: 36px; }
+  .mobile-nav-menu {
+    top: 0;
+    bottom: 54px;
+    padding-top: 0;
+    transform: translateY(8px);
+  }
+  .mobile-nav-menu a,
+  .mobile-nav-menu .dropdown-toggle {
+    min-height: 38px;
+    padding-right: 22px;
+    padding-left: 22px;
+    font-size: 10px;
+  }
+  .mobile-nav-menu .dropdown-submenu a { padding-left: 42px; }
+  body { padding-bottom: 54px; }
+}
+
+
+/* === ФИНАЛЬНАЯ АДАПТАЦИЯ ШАПКИ: десктопное меню сверху, мобильная панель снизу === */
+@media (min-width: 769px) {
+  .top-bar {
+    top: 0;
+    bottom: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    background: rgba(15, 12, 19, .88);
+  }
+  .top-bar .nav-container {
+    flex-direction: row;
+    align-items: center;
+    max-width: 1400px;
+    min-height: 46px;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 28px;
+  }
+  .top-bar .logo-img {
+    width: 150px;
+    max-width: 180px;
+    max-height: 40px;
+  }
+  .desktop-nav-menu {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    gap: 2px;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+  .desktop-nav-menu > li { margin: 0; }
+  .desktop-nav-menu > li > a {
+    padding: 10px 9px;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  .desktop-nav-menu .dropdown-menu {
+    display: block;
+    background: #0f0c13;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 0;
+  }
+  .top-bar .mobile-menu-toggle,
+  .top-bar .mobile-nav-menu { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  .top-bar {
+    top: auto;
+    bottom: 0;
+    padding: 5px 14px;
+    border-top: 1px solid rgba(255,255,255,.35);
+    border-bottom: 0;
+    box-shadow: 0 -3px 12px rgba(0,0,0,.35);
+  }
+  .top-bar .nav-container {
+    min-height: 44px;
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  .top-bar .desktop-nav-menu { display: none !important; }
+  .top-bar .mobile-menu-toggle { display: flex !important; }
+  .top-bar .logo-img { width: 148px; max-height: 36px; }
+  .top-bar .mobile-nav-menu {
+    display: block;
+    top: 0;
+    right: 0;
+    bottom: 54px;
+    left: 0;
+    padding-top: 0;
+    transform: translateY(8px);
+  }
+  .top-bar .mobile-nav-menu.active { transform: translateY(0); }
+  .mobile-nav-menu a,
+  .mobile-nav-menu .dropdown-toggle {
+    min-height: 38px;
+    padding-right: 22px;
+    padding-left: 22px;
+    font-size: 10px;
+  }
+  .mobile-nav-menu .dropdown-submenu a { padding-left: 42px; }
+  body { padding-bottom: 54px; }
+}
+
+
+/* === ВОССТАНОВЛЕНА ИСХОДНАЯ КОМПОНОВКА ШАПКИ НА КОМПЬЮТЕРЕ === */
+@media (min-width: 993px) {
+  .top-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 2rem;
+  }
+
+  .top-bar .nav-container {
+    display: flex;
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .top-bar .logo {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  .top-bar .logo-img {
+    width: auto;
+    max-width: 200px;
+    height: 40px;
+    max-height: 40px;
+  }
+
+  .top-bar .desktop-nav-menu {
+    display: flex !important;
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    justify-content: flex-start;
+    gap: 1.5rem;
+  }
+
+  .top-bar .desktop-nav-menu > li > a {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .top-bar .mobile-menu-toggle,
+  .top-bar .mobile-nav-menu {
+    display: none !important;
+  }
+}

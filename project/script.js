@@ -7,91 +7,67 @@ document.addEventListener('DOMContentLoaded', function() {
   // Ключ для сохранения данных формы в localStorage
   const STORAGE_KEY = "drupalFormData:v1";
   
-  // Логика выпадающих меню для планшетов (769px - 992px): первый клик открывает список, второй переходит по ссылке
-  const dropdownItems = document.querySelectorAll('.nav-menu > li');
+  // Единое меню навигации для мобильной и десктопной версий
+  const menuToggle = document.querySelector('.mobile-menu-toggle');
+  const navMenu = document.querySelector('.mobile-nav-menu');
+  const dropdownToggles = document.querySelectorAll('.mobile-nav-menu .dropdown-toggle');
 
-  dropdownItems.forEach(item => {
-    const submenu = item.querySelector('.dropdown-menu');
-    const mainLink = item.querySelector(':scope > a');
-
-    if (submenu && mainLink) {
-      mainLink.addEventListener('click', function(e) {
-        if (window.innerWidth <= 992 && window.innerWidth > 768) {
-          if (!item.classList.contains('active-dropdown')) {
-            e.preventDefault();
-            dropdownItems.forEach(other => {
-              if (other !== item) {
-                other.classList.remove('active-dropdown');
-              }
-            });
-            item.classList.add('active-dropdown');
-          }
-        }
-      });
-    }
-  });
-
-  // Закрываем все выпадающие меню при клике вне меню
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.nav-menu')) {
-      dropdownItems.forEach(item => {
-        item.classList.remove('active-dropdown');
-      });
-    }
-  });
-
-  // Подсветка активного пункта при выборе в меню
-  const headerLinks = document.querySelectorAll('.nav-menu a, .mobile-nav-menu a');
-  headerLinks.forEach(link => {
-    link.addEventListener('click', function() {
-      headerLinks.forEach(l => l.classList.remove('active'));
-      this.classList.add('active');
+  function closeNavigation() {
+    if (!menuToggle || !navMenu) return;
+    navMenu.classList.remove('active');
+    menuToggle.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    navMenu.setAttribute('aria-hidden', 'true');
+    dropdownToggles.forEach(toggle => {
+      toggle.classList.remove('active');
+      toggle.setAttribute('aria-expanded', 'false');
+      const submenu = toggle.nextElementSibling;
+      if (submenu) submenu.classList.remove('active');
     });
-  });
+    document.body.classList.remove('navigation-open');
+  }
 
-  // Элементы для мобильного меню
-  const mobileMenuToggle = document.querySelector('.mobile-menu-toggle'); // Кнопка гамбургер
-  const mobileNavMenu = document.querySelector('.mobile-nav-menu'); // Само мобильное меню
-  const dropdownToggles = document.querySelectorAll('.dropdown-toggle'); // Кнопки подменю в мобильной версии
-
-  // Обработчик для кнопки открытия/закрытия мобильного меню
-  if (mobileMenuToggle) {
-    mobileMenuToggle.addEventListener('click', function() {
-      mobileNavMenu.classList.toggle('active');
+  if (menuToggle && navMenu) {
+    menuToggle.addEventListener('click', function () {
+      const isOpen = navMenu.classList.toggle('active');
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+      navMenu.setAttribute('aria-hidden', String(!isOpen));
+      document.body.classList.toggle('navigation-open', isOpen);
     });
   }
 
-  // Обработчики для кнопок подменю в мобильной версии
+  // Раскрытие вложенных разделов списка
   dropdownToggles.forEach(toggle => {
-    toggle.addEventListener('click', function() {
+    toggle.addEventListener('click', function () {
       const submenu = this.nextElementSibling;
-      const isActive = submenu.classList.contains('active');
-
-      document.querySelectorAll('.dropdown-submenu').forEach(sm => {
-        sm.classList.remove('active');
+      const willOpen = !submenu.classList.contains('active');
+      dropdownToggles.forEach(other => {
+        if (other !== this) {
+          other.classList.remove('active');
+          other.setAttribute('aria-expanded', 'false');
+          if (other.nextElementSibling) other.nextElementSibling.classList.remove('active');
+        }
       });
-
-      if (!isActive) {
-        submenu.classList.add('active');
-        this.classList.add('active');
-      } else {
-        this.classList.remove('active');
-      }
+      submenu.classList.toggle('active', willOpen);
+      this.classList.toggle('active', willOpen);
+      this.setAttribute('aria-expanded', String(willOpen));
     });
   });
 
-  // Закрытие мобильного меню при клике на ссылку
-  const navLinks = document.querySelectorAll('.mobile-nav-menu a');
-  navLinks.forEach(link => {
-    link.addEventListener('click', function() {
-      mobileNavMenu.classList.remove('active');
-      document.querySelectorAll('.dropdown-submenu').forEach(sm => {
-        sm.classList.remove('active');
-      });
-      document.querySelectorAll('.dropdown-toggle').forEach(t => {
-        t.classList.remove('active');
-      });
+  // Выбор пункта закрывает общее меню
+  document.querySelectorAll('.mobile-nav-menu a').forEach(link => {
+    link.addEventListener('click', function () {
+      document.querySelectorAll('.mobile-nav-menu a').forEach(item => item.classList.remove('active'));
+      this.classList.add('active');
+      closeNavigation();
     });
+  });
+
+  // Закрытие меню клавишей Escape
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeNavigation();
   });
 
   // Слайдер отзывов
@@ -152,8 +128,8 @@ document.addEventListener('DOMContentLoaded', function() {
           block: 'start'
         });
 
-        if (mobileNavMenu && mobileNavMenu.classList.contains('active')) {
-          mobileNavMenu.classList.remove('active');
+        if (navMenu && navMenu.classList.contains('active')) {
+          closeNavigation();
         }
       }
     });

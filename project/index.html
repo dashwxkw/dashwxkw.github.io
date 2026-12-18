@@ -20,82 +20,75 @@
     Ваш браузер не поддерживает видео. <!-- Фолбэк-текст -->
   </video>
 
-<!-- Верхняя панель навигации -->
+<!-- Единая шапка: на мобильных закреплена снизу, на больших экранах — сверху -->
 <div class="top-bar">
   <div class="nav-container">
-
-    <!-- Логотип компании со ссылкой -->
-    <a href="#" class="logo">
+    <a href="#" class="logo" aria-label="Drupal-coder">
       <img src="media/drupal-coder.svg" alt="Drupal-coder" class="logo-img">
     </a>
 
-    <!-- Основное навигационное меню для десктопов -->
-    <ul class="nav-menu">
-      <!-- Пункт меню с активным состоянием -->
-      <li><a href="#support" class="active">ПОДДЕРЖКА DRUPAL</a></li> 
-      <!-- Пункт с выпадающим подменю -->
+    <!-- Горизонтальная навигация для компьютерной версии -->
+    <ul class="nav-menu desktop-nav-menu">
+      <li><a href="#support" class="active">ПОДДЕРЖКА DRUPAL</a></li>
       <li>
-        <a href="#administration">АДМИНИСТРИРОВАНИЕ</a> 
+        <a href="#administration">АДМИНИСТРИРОВАНИЕ</a>
         <ul class="dropdown-menu">
-          <li><a href="#migration">МИГРАЦИЯ</a></li> 
-          <li><a href="#backups">БЭКАПЫ</a></li> 
-          <li><a href="#security">АУДИТ БЕЗОПАСНОСТИ</a></li> 
-          <li><a href="#optimization">ОПТИМИЗАЦИЯ СКОРОСТИ</a></li> 
-          <li><a href="#https">ПЕРЕЕЗД НА HTTPS</a></li> 
+          <li><a href="#migration">МИГРАЦИЯ</a></li>
+          <li><a href="#backups">БЭКАПЫ</a></li>
+          <li><a href="#security">АУДИТ БЕЗОПАСНОСТИ</a></li>
+          <li><a href="#optimization">ОПТИМИЗАЦИЯ СКОРОСТИ</a></li>
+          <li><a href="#https">ПЕРЕЕЗД НА HTTPS</a></li>
         </ul>
       </li>
-      <!-- Остальные пункты меню -->
-      <li><a href="#promotion">ПРОДВИЖЕНИЕ</a></li> 
-      <li><a href="#advertising">РЕКЛАМА</a></li> 
+      <li><a href="#promotion">ПРОДВИЖЕНИЕ</a></li>
+      <li><a href="#advertising">РЕКЛАМА</a></li>
       <li>
-        <a href="#about">О НАС</a> 
+        <a href="#about">О НАС</a>
         <ul class="dropdown-menu">
-          <li><a href="#history">НАША ИСТОРИЯ</a></li> 
-          <li><a href="#team">КОМАНДА</a></li> 
-          <li><a href="#reviews">ОТЗЫВЫ</a></li> 
-          <li><a href="#portfolio">ПОРТФОЛИО</a></li> 
+          <li><a href="#history">НАША ИСТОРИЯ</a></li>
+          <li><a href="#team">КОМАНДА</a></li>
+          <li><a href="#reviews">ОТЗЫВЫ</a></li>
+          <li><a href="#portfolio">ПОРТФОЛИО</a></li>
         </ul>
       </li>
-      <li><a href="#projects">ПРОЕКТЫ</a></li> 
-      <li><a href="#contact">КОНТАКТЫ</a></li> <!-- Ссылка на секцию формы обратной связи -->
+      <li><a href="#projects">ПРОЕКТЫ</a></li>
+      <li><a href="#contact">КОНТАКТЫ</a></li>
     </ul>
 
-    <!-- Кнопка гамбургер-меню для мобильных устройств -->
-    <button class="mobile-menu-toggle" aria-label="Открыть меню">
-      <span class="hamburger-line"></span> <!-- Линия гамбургера -->
-      <span class="hamburger-line"></span> <!-- Линия гамбургера -->
-      <span class="hamburger-line"></span> <!-- Линия гамбургера -->
+    <!-- Кнопка меню только для мобильной версии -->
+    <button class="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-navigation">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
     </button>
 
-    <!-- Мобильное навигационное меню (изначально скрыто) -->
-    <nav class="mobile-nav-menu">
+    <!-- Единый список навигации для всех размеров экрана -->
+    <nav class="mobile-nav-menu" id="site-navigation" aria-hidden="true">
       <ul>
-        <li><a href="#support" class="active">ПОДДЕРЖКА DRUPAL</a></li> 
+        <li><a href="#support" class="active">ПОДДЕРЖКА DRUPAL</a></li>
         <li>
-          <!-- Кнопка для раскрытия подменю в мобильной версии (стрелку рисует CSS через ::after) -->
-          <button class="dropdown-toggle">АДМИНИСТРИРОВАНИЕ</button>
+          <button class="dropdown-toggle" type="button" aria-expanded="false">АДМИНИСТРИРОВАНИЕ</button>
           <ul class="dropdown-submenu">
-            <li><a href="#migration">МИГРАЦИЯ</a></li> 
-            <li><a href="#backups">БЭКАПЫ</a></li> 
-            <li><a href="#security">АУДИТ БЕЗОПАСНОСТИ</a></li> 
-            <li><a href="#optimization">ОПТИМИЗАЦИЯ СКОРОСТИ</a></li> 
-            <li><a href="#https">ПЕРЕЕЗД НА HTTPS</a></li> 
+            <li><a href="#migration">МИГРАЦИЯ</a></li>
+            <li><a href="#backups">БЭКАПЫ</a></li>
+            <li><a href="#security">АУДИТ БЕЗОПАСНОСТИ</a></li>
+            <li><a href="#optimization">ОПТИМИЗАЦИЯ СКОРОСТИ</a></li>
+            <li><a href="#https">ПЕРЕЕЗД НА HTTPS</a></li>
           </ul>
         </li>
-        <!-- Аналогичная структура для остальных пунктов -->
-        <li><a href="#promotion">ПРОДВИЖЕНИЕ</a></li> 
-        <li><a href="#advertising">РЕКЛАМА</a></li> 
+        <li><a href="#promotion">ПРОДВИЖЕНИЕ</a></li>
+        <li><a href="#advertising">РЕКЛАМА</a></li>
         <li>
-          <button class="dropdown-toggle">О НАС</button>
+          <button class="dropdown-toggle" type="button" aria-expanded="false">О НАС</button>
           <ul class="dropdown-submenu">
-            <li><a href="#history">НАША ИСТОРИЯ</a></li> 
+            <li><a href="#history">НАША ИСТОРИЯ</a></li>
             <li><a href="#team">КОМАНДА</a></li>
-            <li><a href="#reviews">ОТЗЫВЫ</a></li> 
-            <li><a href="#portfolio">ПОРТФОЛИО</a></li> 
+            <li><a href="#reviews">ОТЗЫВЫ</a></li>
+            <li><a href="#portfolio">ПОРТФОЛИО</a></li>
           </ul>
         </li>
-        <li><a href="#projects">ПРОЕКТЫ</a></li> 
-        <li><a href="#contact">КОНТАКТЫ</a></li> 
+        <li><a href="#projects">ПРОЕКТЫ</a></li>
+        <li><a href="#contact">КОНТАКТЫ</a></li>
       </ul>
     </nav>
   </div>
